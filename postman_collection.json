@@ -1,0 +1,270 @@
+{
+  "info": {
+    "name": "API Posts - NestJS",
+    "description": "Collection pour tester l'API de gestion des posts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Créer un post (status=true)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Mon premier post\",\n  \"description\": \"Ceci est une description complète du post\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/posts",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts"]
+        },
+        "description": "Crée un nouveau post. Le status sera automatiquement mis à true par le hook."
+      }
+    },
+    {
+      "name": "2. Créer un post avec status=false",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Post inactif test\",\n  \"description\": \"Ce post sera désactivé après création\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/posts",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts"]
+        },
+        "description": "Créer puis mettre à jour le status à false pour tester l'interceptor"
+      }
+    },
+    {
+      "name": "3. Récupérer tous les posts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/posts",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts"]
+        },
+        "description": "Retourne tous les posts. L'interceptor filtre : status=true → objet complet, status=false → seulement titre"
+      }
+    },
+    {
+      "name": "4. Récupérer les posts actifs (status=true)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/posts?status=true",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts"],
+          "query": [
+            {
+              "key": "status",
+              "value": "true"
+            }
+          ]
+        },
+        "description": "Filtre les posts avec status=true uniquement"
+      }
+    },
+    {
+      "name": "5. Récupérer les posts inactifs (status=false)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/posts?status=false",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts"],
+          "query": [
+            {
+              "key": "status",
+              "value": "false"
+            }
+          ]
+        },
+        "description": "Filtre les posts avec status=false. L'interceptor retournera seulement le titre."
+      }
+    },
+    {
+      "name": "6. Récupérer un post par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/posts/{{postId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts", "{{postId}}"]
+        },
+        "description": "Remplacer {{postId}} par un ID valide de post"
+      }
+    },
+    {
+      "name": "7. Mettre à jour un post (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": false\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/posts/{{postId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts", "{{postId}}"]
+        },
+        "description": "Mettre à jour le status d'un post à false pour tester l'interceptor"
+      }
+    },
+    {
+      "name": "8. Mettre à jour un post (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Titre modifié complet\",\n  \"description\": \"Description mise à jour avec plus de détails\",\n  \"status\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/posts/{{postId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts", "{{postId}}"]
+        },
+        "description": "Mise à jour complète d'un post"
+      }
+    },
+    {
+      "name": "9. Supprimer un post",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/posts/{{postId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts", "{{postId}}"]
+        },
+        "description": "Supprimer un post par son ID"
+      }
+    },
+    {
+      "name": "10. Compter les posts par status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/posts/count-by-status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts", "count-by-status"]
+        },
+        "description": "Agrégation : compte le nombre de posts par status"
+      }
+    },
+    {
+      "name": "11. Résumé des posts (liste + somme)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/posts/summary",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts", "summary"]
+        },
+        "description": "Agrégation : regroupe tous les posts par status avec la liste complète et le total"
+      }
+    },
+    {
+      "name": "Test - Validation titre (< 5 caractères)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test\",\n  \"description\": \"Description valide\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/posts",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts"]
+        },
+        "description": "Test de validation - devrait échouer car le titre a moins de 5 caractères"
+      }
+    },
+    {
+      "name": "Test - Validation description (< 10 caractères)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Titre valide test\",\n  \"description\": \"Court\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/posts",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["posts"]
+        },
+        "description": "Test de validation - devrait échouer car la description a moins de 10 caractères"
+      }
+    }
+  ]
+}
